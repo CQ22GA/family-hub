@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quade Family Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f4f5f7;
+  --bg2:      #eceef2;
+  --white:    #ffffff;
+  --border:   #e2e5ea;
+  --border2:  #d0d4dc;
+  --text:     #1a1d23;
+  --text2:    #4a5060;
+  --muted:    #8890a0;
+  --dim:      #c0c6d0;
+
+  --gold:     #CE9011;
+  --gold-l:   #f5b332;
+  --gold-bg:  #fff8ec;
+
+  --teal:     #0ea5a0;
+  --teal-l:   #19ccc6;
+  --teal-bg:  #edfafa;
+
+  --coral:    #f05a5a;
+  --coral-l:  #ff7b7b;
+  --coral-bg: #fff1f1;
+
+  --violet:   #7c5cfc;
+  --violet-l: #9b80ff;
+  --violet-bg:#f3f0ff;
+
+  --green:    #22c55e;
+  --green-l:  #4ade80;
+  --green-bg: #f0fdf4;
+
+  --sky:      #0ea5e9;
+  --sky-l:    #38bdf8;
+  --sky-bg:   #f0f9ff;
+
+  --pink:     #ec4899;
+  --pink-l:   #f472b6;
+  --pink-bg:  #fdf2f8;
+
+  --orange:   #f97316;
+  --orange-bg:#fff7ed;
+
+  --cameron-c:  #22c55e; --cameron-bg: #f0fdf4;
+  --magen-c:    #ec4899; --magen-bg:   #fdf2f8;
+  --benjamin-c: #f97316; --benjamin-bg:#fff7ed;
+  --timothy-c:  #0ea5e9; --timothy-bg: #f0f9ff;
+
+  --cat-health:  #f05a5a;
+  --cat-home:    #0ea5e9;
+  --cat-vehicle: #7c5cfc;
+  --cat-work:    #22c55e;
+  --cat-school:  #f97316;
+  --cat-travel:  #ec4899;
+  --cat-hoa:     #0ea5a0;
+  --cat-personal:#CE9011;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow:    0 4px 12px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,.1),  0 4px 8px rgba(0,0,0,.05);
+  --radius:    14px;
+  --radius-sm: 9px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;min-height:100vh;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* ── HEADER ── */
+header{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:0 28px;display:flex;align-items:center;justify-content:space-between;
+  height:62px;position:sticky;top:0;z-index:300;box-shadow:var(--shadow-sm);
+}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo svg{width:36px;height:36px;}
+.logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--text);}
+.logo-text em{color:var(--gold);font-style:normal;}
+.header-date{font-size:12px;color:var(--muted);font-weight:500;}
+
+/* ── PAGE NAV ── */
+.page-nav{
+  background:var(--white);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:3px;padding:0 28px;height:52px;overflow-x:auto;
+  box-shadow:var(--shadow-sm);
+}
+.page-btn{
+  display:flex;align-items:center;gap:7px;padding:7px 16px;border-radius:8px;
+  border:none;background:transparent;color:var(--muted);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .18s;white-space:nowrap;
+}
+.page-btn:hover{background:var(--bg);color:var(--text);}
+.page-btn.active{background:var(--text);color:var(--white);}
+.page-btn .icon{font-size:15px;}
+
+/* ── APP BODY ── */
+.app-body{display:flex;min-height:calc(100vh - 114px);}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:250px;flex-shrink:0;background:var(--white);border-right:1px solid var(--border);
+  padding:20px 16px;display:flex;flex-direction:column;gap:22px;
+  overflow-y:auto;position:sticky;top:114px;height:calc(100vh - 114px);
+}
+.sb-section h4{
+  font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.13em;
+  text-transform:uppercase;margin-bottom:10px;
+}
+.member-pills{display:flex;flex-direction:column;gap:4px;}
+.member-pill{
+  display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:10px;
+  border:1.5px solid transparent;background:transparent;color:var(--text2);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .16s;width:100%;text-align:left;
+}
+.member-pill:hover{background:var(--bg);}
+.member-pill.active{background:var(--bg2);border-color:var(--border2);}
+.m-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.m-count{margin-left:auto;font-size:11px;color:var(--muted);background:var(--bg2);padding:1px 8px;border-radius:10px;font-weight:600;}
+
+.cat-pills{display:flex;flex-direction:column;gap:3px;}
+.cat-pill{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);padding:5px 8px;border-radius:7px;cursor:pointer;transition:background .14s;font-weight:500;}
+.cat-pill:hover{background:var(--bg);}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+.nextup-list{display:flex;flex-direction:column;gap:6px;}
+.nu-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 11px;display:flex;gap:9px;align-items:flex-start;}
+.nu-left{width:6px;border-radius:3px;min-height:36px;flex-shrink:0;}
+.nu-title{font-size:12px;font-weight:600;color:var(--text);line-height:1.3;}
+.nu-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ── MAIN ── */
+.main-content{flex:1;overflow-y:auto;padding:24px 26px;}
+.page{display:none;}
+.page.active{display:block;}
+.page-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.page-top-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--text);}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);}
+
+/* ── SCHEDULE ── */
+.schedule-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.schedule-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;}
+.view-badge{font-size:11px;color:var(--muted);background:var(--white);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-weight:600;box-shadow:var(--shadow-sm);}
+
+.week-divider{display:flex;align-items:center;gap:10px;margin:16px 0 10px;}
+.wd-line{flex:1;height:1px;background:var(--border);}
+.wd-label{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;background:var(--teal-bg);padding:3px 10px;border-radius:20px;}
+
+.day-row{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start;padding:4px 0;}
+.day-label{text-align:right;padding-top:8px;}
+.day-name{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.day-num{font-size:22px;font-weight:700;color:var(--dim);line-height:1;font-family:'Playfair Display',serif;}
+.day-label.today .day-name,.day-label.today .day-num{color:var(--teal);}
+.day-events{border-left:2px solid var(--border);padding:5px 0 5px 14px;min-height:42px;display:flex;flex-direction:column;gap:5px;}
+.day-empty{font-size:12px;color:var(--dim);padding:10px 0;font-style:italic;}
+
+.ev-card{
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:10px 13px;display:flex;align-items:center;gap:11px;
+  transition:all .15s;cursor:default;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.ev-card:hover{box-shadow:var(--shadow);transform:translateX(2px);}
+.ev-accent{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:2px 0 0 2px;}
+.ev-icon{font-size:16px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ev-body{flex:1;min-width:0;}
+.ev-title{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ev-detail{font-size:11px;color:var(--muted);margin-top:1px;}
+.ev-members{display:flex;gap:3px;flex-shrink:0;}
+.ev-chip{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;}
+
+/* ── TRACKER PAGE ── */
+.tracker-family-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+@media(max-width:900px){.tracker-family-row{grid-template-columns:repeat(2,1fr);}}
+
+.tracker-member-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow-sm);cursor:pointer;transition:all .2s;
+}
+.tracker-member-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+.tmc-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.tmc-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0;}
+.tmc-name{font-size:14px;font-weight:700;color:var(--text);}
+.tmc-role{font-size:11px;color:var(--muted);}
+.tmc-ring{position:relative;width:64px;height:64px;margin:0 auto 12px;}
+.tmc-ring svg{transform:rotate(-90deg);}
+.tmc-ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--text);}
+.tmc-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+.tmc-stat{text-align:center;padding:6px 4px;border-radius:8px;}
+.tmc-stat-n{font-size:16px;font-weight:800;line-height:1;}
+.tmc-stat-l{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+
+.tracker-detail{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);}
+.tracker-detail-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.tracker-rows{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+@media(max-width:900px){.tracker-rows{grid-template-columns:repeat(2,1fr);}}
+.tracker-row-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;}
+.tr-name{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.tr-bar-wrap{height:8px;background:var(--bg2);border-radius:8px;overflow:hidden;margin-bottom:6px;}
+.tr-bar{height:100%;border-radius:8px;transition:width .6s ease;}
+.tr-pct{font-size:12px;font-weight:700;}
+.tr-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
+.tr-chip{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;}
+
+/* ── TODO PAGE ── */
+.todo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:900px){.todo-grid{grid-template-columns:1fr;}}
+
+.todo-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+.todo-card-hd{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.todo-card-title{font-size:14px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;}
+.todo-counts{display:flex;gap:5px;}
+.tc-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;}
+.todo-body{padding:14px;}
+.todo-add-form{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.todo-add-row{display:flex;gap:6px;}
+.todo-inp{
+  flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;
+  color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:8px 11px;outline:none;transition:border-color .18s;
+}
+.todo-inp:focus{border-color:var(--teal);}
+.todo-inp::placeholder{color:var(--dim);}
+.todo-date-inp{
+  background:var(--bg);border:1.5px solid var(--border);border-radius:8px;
+  color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;padding:8px 10px;outline:none;transition:border-color .18s;min-width:130px;
+}
+.todo-date-inp:focus{border-color:var(--teal);}
+.todo-add-btn{
+  background:var(--teal);border:none;color:#fff;border-radius:8px;
+  width:34px;height:34px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;transition:background .15s;
+}
+.todo-add-btn:hover{background:var(--teal-l);}
+.todo-list{display:flex;flex-direction:column;gap:3px;max-height:300px;overflow-y:auto;}
+.todo-item{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:9px;
+  transition:background .13s;
+}
+.todo-item:hover{background:var(--bg);}
+.todo-check{
+  width:18px;height:18px;border-radius:5px;border:2px solid var(--border2);
+  flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;background:transparent;margin-top:1px;
+}
+.todo-check.done{border-color:var(--green);background:var(--green);}
+.todo-check.done::after{content:'✓';font-size:10px;font-weight:800;color:#fff;}
+.todo-check.overdue-chk{border-color:var(--coral);}
+.todo-content{flex:1;min-width:0;}
+.todo-text{font-size:13px;font-weight:500;color:var(--text);line-height:1.3;}
+.todo-text.done{text-decoration:line-through;color:var(--muted);}
+.todo-due{font-size:11px;margin-top:2px;font-weight:600;display:flex;align-items:center;gap:3px;}
+.due-ok{color:var(--muted);}
+.due-soon{color:var(--orange);}
+.due-overdue{color:var(--coral);}
+.due-today{color:var(--teal);font-weight:700;}
+.todo-del{opacity:0;background:none;border:none;color:var(--dim);cursor:pointer;font-size:14px;padding:2px 5px;border-radius:4px;transition:all .13s;margin-top:1px;}
+.todo-item:hover .todo-del{opacity:1;}
+.todo-del:hover{color:var(--coral);}
+.todo-empty{font-size:12px;color:var(--dim);text-align:center;padding:18px 0;font-style:italic;}
+
+/* ── GROCERY ── */
+.grocery-layout{display:grid;grid-template-columns:220px 1fr;gap:18px;}
+@media(max-width:900px){.grocery-layout{grid-template-columns:1fr;}}
+.grocery-cat-nav{display:flex;flex-direction:column;gap:4px;}
+.gcat-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 13px;border-radius:10px;border:1.5px solid var(--border);
+  background:var(--white);color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:600;cursor:pointer;transition:all .16s;width:100%;text-align:left;
+}
+.gcat-btn:hover{border-color:var(--border2);background:var(--bg);}
+.gcat-btn.active{border-color:var(--teal);color:var(--teal);background:var(--teal-bg);}
+.gcat-count{font-size:11px;background:var(--bg2);padding:1px 8px;border-radius:10px;color:var(--muted);}
+.grocery-main{display:flex;flex-direction:column;gap:14px;}
+.grocery-add-bar{display:flex;gap:8px;flex-wrap:wrap;}
+.grocery-inp{
+  flex:1;min-width:120px;background:var(--white);border:1.5px solid var(--border);border-radius:10px;
+  color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:10px 14px;outline:none;transition:border-color .18s;box-shadow:var(--shadow-sm);
+}
+.grocery-inp:focus{border-color:var(--teal);}
+.grocery-inp::placeholder{color:var(--dim);}
+.gcat-sel{
+  background:var(--white);border:1.5px solid var(--border);border-radius:10px;
+  color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:10px 12px;outline:none;cursor:pointer;box-shadow:var(--shadow-sm);
+}
+.gcat-sel option{background:var(--white);}
+.g-add-btn{
+  background:var(--teal);border:none;color:#fff;border-radius:10px;
+  padding:10px 18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s;box-shadow:var(--shadow-sm);
+}
+.g-add-btn:hover{background:var(--teal-l);}
+.grocery-section{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);}
+.grocery-sec-hd{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.grocery-sec-title{font-size:12px;font-weight:700;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:6px;}
+.g-clear-btn{font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;padding:3px 8px;border-radius:5px;font-weight:600;transition:all .14s;}
+.g-clear-btn:hover{background:var(--coral-bg);color:var(--coral);}
+.grocery-items{padding:8px 12px;display:flex;flex-direction:column;gap:2px;}
+.g-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;transition:background .13s;}
+.g-item:hover{background:var(--bg);}
+.g-check{
+  width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);
+  flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.g-check.got{background:var(--green);border-color:var(--green);}
+.g-check.got::after{content:'✓';font-size:10px;font-weight:800;color:#fff;}
+.g-text{flex:1;font-size:13px;font-weight:500;}
+.g-text.got{text-decoration:line-through;color:var(--muted);}
+.g-del{opacity:0;background:none;border:none;color:var(--dim);cursor:pointer;font-size:14px;padding:2px 5px;border-radius:4px;transition:all .13s;}
+.g-item:hover .g-del{opacity:1;}
+.g-del:hover{color:var(--coral);}
+
+/* ── BENJAMIN QUEST ── */
+.quest-layout{display:grid;grid-template-columns:1fr 320px;gap:20px;}
+@media(max-width:1000px){.quest-layout{grid-template-columns:1fr;}}
+
+.quest-hero{
+  background:linear-gradient(135deg,#fff8ec 0%,#fff3e0 50%,#fef9f0 100%);
+  border:2px solid #f5d080;border-radius:var(--radius);padding:22px;margin-bottom:18px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);
+}
+.quest-hero::after{content:'⭐';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:90px;opacity:.10;pointer-events:none;}
+.quest-hero-name{font-family:'Fredoka One',cursive;font-size:26px;color:var(--gold);margin-bottom:2px;}
+.quest-hero-sub{font-size:12px;color:var(--text2);margin-bottom:16px;font-weight:500;}
+.quest-stars-display{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
+.quest-star-count{font-family:'Fredoka One',cursive;font-size:54px;color:var(--gold);line-height:1;}
+.quest-star-label{font-size:14px;color:var(--text2);font-weight:500;}
+.quest-star-row{display:flex;gap:3px;flex-wrap:wrap;}
+.star-icon{font-size:18px;}
+
+.quest-goals{display:flex;flex-direction:column;gap:12px;}
+.quest-goal{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm);transition:border-color .15s;}
+.quest-goal.completed{border-color:#f5d080;background:var(--gold-bg);}
+.qg-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
+.qg-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.qg-reward{font-size:12px;color:var(--text2);font-weight:500;}
+.qg-stars-needed{font-family:'Fredoka One',cursive;font-size:20px;color:var(--gold);}
+.qg-stars-sub{font-size:10px;color:var(--muted);text-align:right;}
+.qg-bar-bg{height:12px;background:var(--bg2);border-radius:10px;overflow:hidden;margin-bottom:6px;}
+.qg-bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .6s ease;}
+.qg-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600;}
+.qg-complete-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gold-bg);border:1.5px solid var(--gold);color:var(--gold);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-top:8px;}
+.qg-actions{display:flex;gap:6px;margin-top:10px;}
+.qg-del-btn{font-size:11px;color:var(--muted);background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;transition:all .14s;font-weight:600;}
+.qg-del-btn:hover{border-color:var(--coral);color:var(--coral);}
+
+.add-goal-card{background:var(--bg);border:1.5px dashed var(--border2);border-radius:var(--radius);padding:16px;}
+.add-goal-card h4{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em;}
+.ag-row{display:flex;gap:7px;margin-bottom:8px;}
+.ag-inp{flex:1;background:var(--white);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:8px 11px;outline:none;}
+.ag-inp:focus{border-color:var(--gold);}
+.ag-inp::placeholder{color:var(--dim);}
+.ag-pts{width:88px;background:var(--white);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:8px 10px;outline:none;text-align:center;}
+.ag-pts:focus{border-color:var(--gold);}
+.ag-btn{width:100%;background:var(--gold);border:none;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;border-radius:8px;padding:10px;cursor:pointer;transition:background .15s;}
+.ag-btn:hover{background:var(--gold-l);}
+
+.chore-panel{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);}
+.chore-panel-hd{padding:14px 16px;border-bottom:1px solid var(--border);background:var(--orange-bg);}
+.chore-panel-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.chore-panel-sub{font-size:11px;color:var(--text2);}
+.chore-add{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:7px;}
+.chore-row{display:flex;gap:7px;}
+.chore-inp{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:8px 11px;outline:none;}
+.chore-inp:focus{border-color:var(--orange);}
+.chore-pts-inp{width:66px;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:8px 10px;outline:none;text-align:center;}
+.chore-pts-inp:focus{border-color:var(--orange);}
+.chore-add-btn{width:100%;background:rgba(249,115,22,.12);border:1.5px solid rgba(249,115,22,.3);color:var(--orange);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;border-radius:8px;padding:8px;cursor:pointer;transition:all .15s;}
+.chore-add-btn:hover{background:rgba(249,115,22,.2);}
+.chore-list{padding:8px 10px;display:flex;flex-direction:column;gap:4px;max-height:320px;overflow-y:auto;}
+.chore-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;background:var(--bg);border:1.5px solid transparent;transition:all .15s;}
+.chore-item.done-today{border-color:rgba(34,197,94,.25);background:var(--green-bg);}
+.chore-name{flex:1;font-size:13px;font-weight:600;color:var(--text);}
+.chore-pts-badge{font-size:11px;font-weight:700;color:var(--orange);background:var(--orange-bg);padding:2px 8px;border-radius:10px;}
+.chore-done-btn{background:none;border:2px solid var(--border2);border-radius:7px;color:var(--muted);font-size:11px;font-weight:700;padding:4px 9px;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;}
+.chore-done-btn:hover{border-color:var(--green);color:var(--green);}
+.chore-done-label{font-size:11px;color:var(--green);font-weight:700;}
+.chore-del-btn{background:none;border:none;color:var(--dim);cursor:pointer;font-size:14px;transition:color .13s;opacity:0;}
+.chore-item:hover .chore-del-btn{opacity:1;}
+.chore-del-btn:hover{color:var(--coral);}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,15,30,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:26px;width:100%;max-width:450px;box-shadow:var(--shadow-lg);}
+.modal h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:18px;color:var(--text);}
+.f-row{margin-bottom:12px;}
+.f-row label{display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;}
+.f-row input,.f-row select{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:9px 12px;outline:none;transition:border-color .18s;}
+.f-row input:focus,.f-row select:focus{border-color:var(--teal);}
+.f-row select option{background:var(--white);}
+.mchks{display:flex;gap:7px;flex-wrap:wrap;}
+.mchk{display:flex;align-items:center;gap:5px;background:var(--bg);border:1.5px solid var(--border);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:12px;font-weight:600;transition:all .15s;user-select:none;}
+.mchk input{display:none;}
+.mchk.checked{border-color:var(--teal);background:var(--teal-bg);color:var(--teal);}
+.modal-actions{display:flex;gap:9px;margin-top:18px;justify-content:flex-end;}
+.btn-cancel{background:var(--bg);border:1.5px solid var(--border);color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;padding:9px 16px;border-radius:8px;cursor:pointer;transition:all .14s;}
+.btn-cancel:hover{border-color:var(--muted);color:var(--text);}
+.btn-save{background:var(--teal);border:none;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;padding:9px 22px;border-radius:8px;cursor:pointer;transition:background .14s;}
+.btn-save:hover{background:var(--teal-l);}
+
+/* ── FAB ── */
+.fab{position:fixed;bottom:26px;right:26px;background:var(--teal);color:#fff;border:none;border-radius:50px;padding:12px 22px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 4px 18px rgba(14,165,160,.4);transition:all .2s;z-index:100;}
+.fab:hover{background:var(--teal-l);transform:translateY(-2px);box-shadow:0 6px 24px rgba(14,165,160,.5);}
+
+/* ── CELEBRATION ── */
+.celebration{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);}
+.celebration.show{display:flex;}
+.cel-inner{background:var(--white);border-radius:24px;padding:40px;text-align:center;box-shadow:var(--shadow-lg);animation:celPop .4s cubic-bezier(.34,1.56,.64,1);max-width:380px;width:90%;}
+@keyframes celPop{0%{transform:scale(.6);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.cel-emoji{font-size:72px;display:block;margin-bottom:14px;}
+.cel-title{font-family:'Fredoka One',cursive;font-size:30px;color:var(--gold);margin-bottom:8px;}
+.cel-sub{font-size:15px;color:var(--text2);line-height:1.5;}
+.cel-close{margin-top:22px;background:var(--gold);border:none;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;padding:12px 30px;border-radius:50px;cursor:pointer;box-shadow:0 4px 14px rgba(206,144,17,.4);}
+
+.confetti-piece{position:fixed;width:8px;height:8px;opacity:0;pointer-events:none;animation:confettiFall 2.5s ease-in forwards;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+@media(max-width:768px){
+  .sidebar{display:none;}
+  header{padding:0 16px;}
+  .page-nav{padding:0 16px;}
+  .main-content{padding:16px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="none" stroke="#CE9011" stroke-width="2"/>
+      <polygon points="18,8 28,13.5 28,24.5 18,30 8,24.5 8,13.5" fill="#CE9011" opacity="0.15"/>
+      <text x="18" y="23" text-anchor="middle" font-family="Playfair Display,serif" font-size="12" font-weight="700" fill="#CE9011">Q</text>
+    </svg>
+    <span class="logo-text">Quade <em>Family</em> Hub</span>
+  </div>
+  <div class="header-date" id="headerDate"></div>
+</header>
+
+<nav class="page-nav">
+  <button class="page-btn active" data-page="schedule"  onclick="setPage('schedule')"><span class="icon">📅</span> Schedule</button>
+  <button class="page-btn"        data-page="tracker"   onclick="setPage('tracker')"><span class="icon">📊</span> Tracker</button>
+  <button class="page-btn"        data-page="todos"     onclick="setPage('todos')"><span class="icon">✅</span> To-Do Lists</button>
+  <button class="page-btn"        data-page="grocery"   onclick="setPage('grocery')"><span class="icon">🛒</span> Grocery</button>
+  <button class="page-btn"        data-page="benjamin"  onclick="setPage('benjamin')"><span class="icon">⭐</span> Benjamin's Quests</button>
+</nav>
+
+<div class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-section">
+      <h4>Family</h4>
+      <div class="member-pills">
+        <button class="member-pill active" data-member="all" onclick="setMember('all')">
+          <div class="m-avatar" style="background:#fff8ec;color:var(--gold);border:2px solid var(--gold)">QF</div>
+          All Family <span class="m-count" id="cnt-all">0</span>
+        </button>
+        <button class="member-pill" data-member="cameron" onclick="setMember('cameron')">
+          <div class="m-avatar" style="background:var(--cameron-bg);color:var(--cameron-c)">C</div>
+          Cameron <span class="m-count" id="cnt-cameron">0</span>
+        </button>
+        <button class="member-pill" data-member="magen" onclick="setMember('magen')">
+          <div class="m-avatar" style="background:var(--magen-bg);color:var(--magen-c)">M</div>
+          Magen <span class="m-count" id="cnt-magen">0</span>
+        </button>
+        <button class="member-pill" data-member="benjamin" onclick="setMember('benjamin')">
+          <div class="m-avatar" style="background:var(--benjamin-bg);color:var(--benjamin-c)">B</div>
+          Benjamin <span class="m-count" id="cnt-benjamin">0</span>
+        </button>
+        <button class="member-pill" data-member="timothy" onclick="setMember('timothy')">
+          <div class="m-avatar" style="background:var(--timothy-bg);color:var(--timothy-c)">T</div>
+          Timothy <span class="m-count" id="cnt-timothy">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="sb-section" id="sbCats">
+      <h4>Categories</h4>
+      <div class="cat-pills">
+        <div class="cat-pill"><div class="cat-dot" style="background:var(--cat-health)"></div>Health / Medical</div>
+        <div class="cat-pill"><div class="cat-dot" style="background:var(--cat-home)"></div>Home / Maintenance</div>
+        <div class="cat-pill"><div class="cat-dot" style="background:var(--cat-vehicle)"></div>Vehicle</div>
+        <div class="cat-pill"><div class="cat-dot" style="background:var(--cat-work)"></div>Work / Professional</div>
+        <div class="cat-pill"><div class="cat-dot" style="background:var(--cat-school)"></div>School / Kids</div>
+        <div class="cat-pill"><div class="cat-dot" style="background:var(--cat-travel)"></div>Travel / Events</div>
+        <div class="cat-pill"><div class="cat-dot" style="background:var(--cat-hoa)"></div>HOA / Community</div>
+        <div class="cat-pill"><div class="cat-dot" style="background:var(--cat-personal)"></div>Personal</div>
+      </div>
+    </div>
+    <div class="sb-section">
+      <h4>Next Up</h4>
+      <div class="nextup-list" id="nextupList"></div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <!-- SCHEDULE -->
+    <div class="page active" id="page-schedule">
+      <div class="schedule-head">
+        <div class="schedule-title" id="scheduleTitle">Family Overview</div>
+        <div class="view-badge">14-Day View</div>
+      </div>
+      <div id="timeline"></div>
+    </div>
+
+    <!-- TRACKER -->
+    <div class="page" id="page-tracker">
+      <div class="page-top">
+        <div class="page-top-title">📊 Progress Tracker</div>
+      </div>
+      <div class="tracker-family-row" id="trackerCards"></div>
+      <div class="tracker-detail card" id="trackerDetail"></div>
+    </div>
+
+    <!-- TODOS -->
+    <div class="page" id="page-todos">
+      <div class="page-top"><div class="page-top-title">✅ To-Do Lists</div></div>
+      <div class="todo-grid" id="todoGrid"></div>
+    </div>
+
+    <!-- GROCERY -->
+    <div class="page" id="page-grocery">
+      <div class="page-top"><div class="page-top-title">🛒 Grocery List</div></div>
+      <div class="grocery-layout">
+        <div class="grocery-cat-nav" id="groceryCatNav"></div>
+        <div class="grocery-main">
+          <div class="grocery-add-bar">
+            <input class="grocery-inp" id="gItemInput" placeholder="Add item..." onkeydown="if(event.key==='Enter')addGroceryItem()">
+            <select class="gcat-sel" id="gCatSel"></select>
+            <button class="g-add-btn" onclick="addGroceryItem()">+ Add</button>
+          </div>
+          <div id="groceryList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENJAMIN -->
+    <div class="page" id="page-benjamin">
+      <div class="page-top"><div class="page-top-title">⭐ Benjamin's Quests</div></div>
+      <div class="quest-layout">
+        <div>
+          <div class="quest-hero">
+            <div class="quest-hero-name">Benjamin Quade</div>
+            <div class="quest-hero-sub">Star Explorer · Age 4</div>
+            <div class="quest-stars-display">
+              <div class="quest-star-count" id="bStarCount">0</div>
+              <div class="quest-star-label">⭐ total stars earned</div>
+            </div>
+            <div class="quest-star-row" id="bStarRow"></div>
+          </div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:12px;color:var(--text);">Active Goals</h4>
+          <div class="quest-goals" id="questGoals"></div>
+          <div style="margin-top:14px;">
+            <div class="add-goal-card">
+              <h4>New Goal</h4>
+              <div class="ag-row"><input class="ag-inp" id="goalName" placeholder="Goal name (e.g. Trip to Chuck E. Cheese)"></div>
+              <div class="ag-row">
+                <input class="ag-inp" id="goalReward" placeholder="Reward details">
+                <input class="ag-pts" id="goalStars" type="number" min="5" max="200" placeholder="⭐" value="20">
+              </div>
+              <button class="ag-btn" onclick="addGoal()">Add Goal</button>
+            </div>
+          </div>
+        </div>
+        <div class="chore-panel">
+          <div class="chore-panel-hd">
+            <div class="chore-panel-title">🧹 Chore Board</div>
+            <div class="chore-panel-sub">Tap "Done!" when Benjamin completes a chore</div>
+          </div>
+          <div class="chore-add">
+            <div class="chore-row">
+              <input class="chore-inp" id="choreName" placeholder="Chore name..." onkeydown="if(event.key==='Enter')addChore()">
+              <input class="chore-pts-inp" id="choreStars" type="number" min="1" max="20" value="2" placeholder="⭐">
+            </div>
+            <button class="chore-add-btn" onclick="addChore()">+ Add Chore</button>
+          </div>
+          <div class="chore-list" id="choreList"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button class="fab" id="fabBtn" onclick="openModal()">+ Add Event</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2>Add Event</h2>
+    <div class="f-row"><label>Title</label><input type="text" id="evTitle" placeholder="e.g. Benjamin's checkup"></div>
+    <div class="f-row"><label>Date</label><input type="date" id="evDate"></div>
+    <div class="f-row">
+      <label>Category</label>
+      <select id="evCat">
+        <option value="health">Health / Medical</option>
+        <option value="home">Home / Maintenance</option>
+        <option value="vehicle">Vehicle</option>
+        <option value="work">Work / Professional</option>
+        <option value="school">School / Kids</option>
+        <option value="travel">Travel / Events</option>
+        <option value="hoa">HOA / Community</option>
+        <option value="personal">Personal</option>
+      </select>
+    </div>
+    <div class="f-row"><label>Notes</label><input type="text" id="evNotes" placeholder="Time, location, reminders..."></div>
+    <div class="f-row">
+      <label>Family Members</label>
+      <div class="mchks">
+        <label class="mchk" id="mchk-cameron"><input type="checkbox" value="cameron"> Cameron</label>
+        <label class="mchk" id="mchk-magen"><input type="checkbox" value="magen"> Magen</label>
+        <label class="mchk" id="mchk-benjamin"><input type="checkbox" value="benjamin"> Benjamin</label>
+        <label class="mchk" id="mchk-timothy"><input type="checkbox" value="timothy"> Timothy</label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveEvent()">Save Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- CELEBRATION -->
+<div class="celebration" id="celebration">
+  <div class="cel-inner">
+    <span class="cel-emoji">🏆</span>
+    <div class="cel-title" id="celTitle">Goal Reached!</div>
+    <div class="cel-sub" id="celSub"></div>
+    <button class="cel-close" onclick="closeCelebration()">Awesome! 🎉</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════ CONSTANTS ═══════════════════════════════
+const MEMBERS = {
+  all:      { name:'All Family',  role:'',                color:'#CE9011', bg:'#fff8ec', fg:'#CE9011' },
+  cameron:  { name:'Cameron',     role:'Father · REALTOR®',color:'#22c55e', bg:'#f0fdf4', fg:'#22c55e' },
+  magen:    { name:'Magen',       role:'Mother',           color:'#ec4899', bg:'#fdf2f8', fg:'#ec4899' },
+  benjamin: { name:'Benjamin',    role:'Son · Age 4',      color:'#f97316', bg:'#fff7ed', fg:'#f97316' },
+  timothy:  { name:'Timothy',     role:'Son · Age 1',      color:'#0ea5e9', bg:'#f0f9ff', fg:'#0ea5e9' },
+};
+const CATS = {
+  health:  {label:'Health',   icon:'🏥', color:'#f05a5a'},
+  home:    {label:'Home',     icon:'🏠', color:'#0ea5e9'},
+  vehicle: {label:'Vehicle',  icon:'🚗', color:'#7c5cfc'},
+  work:    {label:'Work',     icon:'💼', color:'#22c55e'},
+  school:  {label:'School',   icon:'🎒', color:'#f97316'},
+  travel:  {label:'Travel',   icon:'✈️', color:'#ec4899'},
+  hoa:     {label:'HOA',      icon:'🏘️', color:'#0ea5a0'},
+  personal:{label:'Personal', icon:'⭐', color:'#CE9011'},
+};
+const GCATS = ['Produce','Dairy','Meat','Bakery','Frozen','Pantry','Beverages','Household','Other'];
+const TODO_SECTIONS = [
+  {key:'family',   label:'Family Shared', icon:'🏠', color:'#CE9011',  bg:'#fff8ec'},
+  {key:'cameron',  label:'Cameron',       icon:'💼', color:'#22c55e',  bg:'#f0fdf4'},
+  {key:'magen',    label:'Magen',         icon:'🌸', color:'#ec4899',  bg:'#fdf2f8'},
+  {key:'benjamin', label:'Benjamin',      icon:'⭐', color:'#f97316',  bg:'#fff7ed'},
+  {key:'timothy',  label:'Timothy',       icon:'🐣', color:'#0ea5e9',  bg:'#f0f9ff'},
+];
+
+function daysFromNow(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().split('T')[0];}
+function todayStr(){return new Date().toISOString().split('T')[0];}
+
+// ═══════════════════════════════ STORAGE ═══════════════════════════════
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+
+// ═══════════════════════════════ STATE ═══════════════════════════════
+let activeMember='all', activePage='schedule', activeGCat='All';
+
+let events=load('qfh3_events',[
+  {id:1, title:"Air Filter Change",           date:daysFromNow(1),  category:"home",    notes:"20x25x1, every 90 days",       members:["cameron","magen"]},
+  {id:2, title:"Cameron — Work Meeting",      date:daysFromNow(1),  category:"work",    notes:"Quarterly review, 9am",        members:["cameron"]},
+  {id:3, title:"Benjamin — Preschool Photos", date:daysFromNow(2),  category:"school",  notes:"Nice shirt, 10am",             members:["benjamin"]},
+  {id:4, title:"Timothy — 18mo Checkup",      date:daysFromNow(3),  category:"health",  notes:"Desert Ridge Pediatrics 2:30pm",members:["timothy","magen"]},
+  {id:5, title:"Water Softener Salt",         date:daysFromNow(4),  category:"home",    notes:"Check level, add if low",      members:["cameron"]},
+  {id:6, title:"Magen — Dentist",             date:daysFromNow(5),  category:"health",  notes:"AZ Family Dental, 11am",       members:["magen"]},
+  {id:7, title:"HOA Board Meeting",           date:daysFromNow(5),  category:"hoa",     notes:"7pm, community center",        members:["cameron","magen"]},
+  {id:8, title:"Cameron — Vehicle Reg Due",   date:daysFromNow(7),  category:"vehicle", notes:"MVD, renew online",            members:["cameron"]},
+  {id:9, title:"Benjamin — Soccer Practice",  date:daysFromNow(8),  category:"school",  notes:"Desert Park, 9am",             members:["benjamin"]},
+  {id:10,title:"Family Dinner — Grandparents",date:daysFromNow(9),  category:"personal",notes:"6pm, bring dessert",           members:["cameron","magen","benjamin","timothy"]},
+  {id:11,title:"Magen — Passport Renewal",    date:daysFromNow(10), category:"personal",notes:"Submit renewal app",           members:["magen"]},
+  {id:12,title:"Cameron — Client Showing",    date:daysFromNow(10), category:"work",    notes:"East Mesa listing, 3pm",       members:["cameron"]},
+  {id:13,title:"Benjamin — Last Day of School",date:daysFromNow(11),category:"school",  notes:"Early release 12pm",           members:["benjamin"]},
+  {id:14,title:"Timothy — Vaccines",          date:daysFromNow(12), category:"health",  notes:"Pediatrics, confirm appt",     members:["timothy","magen"]},
+  {id:15,title:"Magen's Vehicle Oil Change",  date:daysFromNow(13), category:"vehicle", notes:"Jiffy Lube or Dealership",     members:["magen"]},
+]);
+
+let todos=load('qfh3_todos',{
+  family:  [{id:1,text:"Schedule HVAC service",done:false,due:daysFromNow(5)},{id:2,text:"Call insurance about renewal",done:false,due:daysFromNow(3)}],
+  cameron: [{id:1,text:"Update CRM contacts",done:false,due:daysFromNow(2)},{id:2,text:"Follow up on East Mesa offer",done:false,due:daysFromNow(1)}],
+  magen:   [{id:1,text:"Book Timothy's next checkup",done:false,due:daysFromNow(7)},{id:2,text:"Renew Costco membership",done:true,due:daysFromNow(-2)}],
+  benjamin:[{id:1,text:"Bring show-and-tell item",done:false,due:daysFromNow(2)}],
+  timothy: [],
+});
+
+let groceries=load('qfh3_groceries',[
+  {id:1,text:"Apples",      cat:"Produce",   got:false},
+  {id:2,text:"Milk",        cat:"Dairy",     got:false},
+  {id:3,text:"Chicken",     cat:"Meat",      got:false},
+  {id:4,text:"Bread",       cat:"Bakery",    got:false},
+  {id:5,text:"Orange Juice",cat:"Beverages", got:false},
+]);
+
+let benjamin=load('qfh3_benjamin',{
+  stars:4,
+  goals:[
+    {id:1,name:"Trip to Chuck E. Cheese",reward:"Full afternoon at Chuck E. Cheese!",target:25,completed:false},
+    {id:2,name:"New LEGO Set",reward:"Pick any LEGO set from the store",target:15,completed:false},
+  ],
+  chores:[
+    {id:1,name:"Pick up toys",    stars:2,doneToday:false},
+    {id:2,name:"Set the table",   stars:2,doneToday:false},
+    {id:3,name:"Put shoes away",  stars:1,doneToday:false},
+    {id:4,name:"Feed the dog",    stars:2,doneToday:false},
+  ],
+  lastReset:new Date().toDateString(),
+});
+
+// Reset chores daily
+(()=>{const t=new Date().toDateString();if(benjamin.lastReset!==t){benjamin.chores.forEach(c=>c.doneToday=false);benjamin.lastReset=t;save('qfh3_benjamin',benjamin);}})();
+
+// ═══════════════════════════════ INIT ═══════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('headerDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('evDate').value=todayStr();
+  document.querySelectorAll('.mchk').forEach(l=>l.addEventListener('click',()=>{
+    const cb=l.querySelector('input');setTimeout(()=>l.classList.toggle('checked',cb.checked),0);
+  }));
+  buildGroceryCatNav();
+  renderAll();
+});
+
+// ═══════════════════════════════ ROUTING ═══════════════════════════════
+function setPage(p){
+  activePage=p;
+  document.querySelectorAll('.page-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.toggle('active',pg.id===`page-${p}`));
+  document.getElementById('fabBtn').style.display=(p==='schedule')?'':'none';
+  document.getElementById('sbCats').style.display=(p==='schedule')?'':'none';
+  renderAll();
+}
+function setMember(m){
+  activeMember=m;
+  document.querySelectorAll('.member-pill').forEach(p=>p.classList.toggle('active',p.dataset.member===m));
+  renderAll();
+}
+
+// ═══════════════════════════════ RENDER ALL ═══════════════════════════════
+function renderAll(){
+  renderMemberCounts();renderNextUp();
+  if(activePage==='schedule') renderTimeline();
+  if(activePage==='tracker')  renderTracker();
+  if(activePage==='todos')    renderTodos();
+  if(activePage==='grocery')  renderGrocery();
+  if(activePage==='benjamin') renderBenjamin();
+}
+
+// ═══════════════════════════════ SCHEDULE ═══════════════════════════════
+function renderTimeline(){
+  const el=document.getElementById('timeline');el.innerHTML='';
+  document.getElementById('scheduleTitle').textContent=activeMember==='all'?'Family Overview':`${MEMBERS[activeMember].name}'s Schedule`;
+  const today=new Date();today.setHours(0,0,0,0);
+  for(let week=0;week<2;week++){
+    const div=document.createElement('div');div.className='week-divider';
+    div.innerHTML=`<div class="wd-line"></div><div class="wd-label">${week===0?'This Week':'Next Week'}</div><div class="wd-line"></div>`;
+    el.appendChild(div);
+    for(let d=0;d<7;d++){
+      const day=new Date(today);day.setDate(today.getDate()+(week*7)+d);
+      const ds=day.toISOString().split('T')[0];
+      const isToday=week===0&&d===0;
+      const dayEvs=events.filter(e=>e.date===ds&&(activeMember==='all'||e.members.includes(activeMember)));
+      const row=document.createElement('div');row.className='day-row';
+      row.innerHTML=`
+        <div class="day-label${isToday?' today':''}">
+          <div class="day-name">${isToday?'TODAY':day.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()}</div>
+          <div class="day-num">${day.getDate()}</div>
+        </div>
+        <div class="day-events">
+          ${dayEvs.length===0?'<div class="day-empty">No events</div>':dayEvs.map(renderEvCard).join('')}
+        </div>`;
+      el.appendChild(row);
+    }
+  }
+}
+
+function renderEvCard(e){
+  const cat=CATS[e.category];
+  const chips=e.members.map(m=>{const mem=MEMBERS[m];return `<div class="ev-chip" style="background:${mem.bg};color:${mem.color}" title="${mem.name}">${mem.name[0]}</div>`;}).join('');
+  return `<div class="ev-card">
+    <div class="ev-accent" style="background:${cat.color}"></div>
+    <div class="ev-icon" style="background:${cat.color}18">${cat.icon}</div>
+    <div class="ev-body"><div class="ev-title">${e.title}</div>${e.notes?`<div class="ev-detail">${e.notes}</div>`:''}</div>
+    <div class="ev-members">${chips}</div>
+  </div>`;
+}
+
+function renderMemberCounts(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const in14=new Date(today);in14.setDate(today.getDate()+14);
+  const fut=events.filter(e=>{const d=new Date(e.date);return d>=today&&d<=in14;});
+  document.getElementById('cnt-all').textContent=fut.length;
+  ['cameron','magen','benjamin','timothy'].forEach(m=>document.getElementById(`cnt-${m}`).textContent=fut.filter(e=>e.members.includes(m)).length);
+}
+
+function renderNextUp(){
+  const el=document.getElementById('nextupList');el.innerHTML='';
+  const today=new Date();today.setHours(0,0,0,0);
+  const list=events.filter(e=>new Date(e.date)>=today&&(activeMember==='all'||e.members.includes(activeMember))).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+  if(!list.length){el.innerHTML='<div style="font-size:12px;color:var(--dim);font-style:italic;padding:4px 8px;">Nothing coming up</div>';return;}
+  list.forEach(e=>{
+    const cat=CATS[e.category];
+    const lbl=new Date(e.date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const item=document.createElement('div');item.className='nu-item';
+    item.innerHTML=`<div class="nu-left" style="background:${cat.color}"></div><div><div class="nu-title">${e.title}</div><div class="nu-meta">${lbl} · ${cat.label}</div></div>`;
+    el.appendChild(item);
+  });
+}
+
+// ═══════════════════════════════ TRACKER ═══════════════════════════════
+function getTodoStats(key){
+  const list=todos[key]||[];
+  const today=todayStr();
+  const in7=daysFromNow(7);
+  const total=list.length,done=list.filter(t=>t.done).length;
+  const overdue=list.filter(t=>!t.done&&t.due&&t.due<today).length;
+  const thisWeek=list.filter(t=>!t.done&&t.due&&t.due>=today&&t.due<=in7).length;
+  const upcoming=list.filter(t=>!t.done&&t.due&&t.due>in7).length;
+  const noDue=list.filter(t=>!t.done&&!t.due).length;
+  const pct=total===0?0:Math.round((done/total)*100);
+  return {total,done,overdue,thisWeek,upcoming,noDue,pct};
+}
+
+function renderTracker(){
+  const cards=document.getElementById('trackerCards');cards.innerHTML='';
+  const detail=document.getElementById('trackerDetail');
+
+  const allSections=['family','cameron','magen','benjamin','timothy'];
+  const memberKeys=['cameron','magen','benjamin','timothy'];
+
+  // Family summary card
+  const famStats={total:0,done:0,overdue:0,thisWeek:0,upcoming:0};
+  allSections.forEach(k=>{const s=getTodoStats(k);famStats.total+=s.total;famStats.done+=s.done;famStats.overdue+=s.overdue;famStats.thisWeek+=s.thisWeek;famStats.upcoming+=s.upcoming;});
+  famStats.pct=famStats.total===0?0:Math.round((famStats.done/famStats.total)*100);
+
+  // Render member cards
+  const cardDefs=[
+    {key:'family',  label:'Family',   icon:'🏠', color:'#CE9011'},
+    {key:'cameron', label:'Cameron',  icon:'💼', color:'#22c55e'},
+    {key:'magen',   label:'Magen',    icon:'🌸', color:'#ec4899'},
+    {key:'benjamin',label:'Benjamin', icon:'⭐', color:'#f97316'},
+    {key:'timothy', label:'Timothy',  icon:'🐣', color:'#0ea5e9'},
+  ];
+  cardDefs.forEach(def=>{
+    const s=getTodoStats(def.key);
+    const card=document.createElement('div');card.className='tracker-member-card';
+    card.innerHTML=`
+      <div class="tmc-top">
+        <div class="tmc-avatar" style="background:${def.color}18;color:${def.color}">${def.icon}</div>
+        <div><div class="tmc-name">${def.label}</div><div class="tmc-role" style="font-size:11px;color:var(--muted)">${s.total} tasks total</div></div>
+      </div>
+      <div class="tmc-ring">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="26" fill="none" stroke="#e2e5ea" stroke-width="6"/>
+          <circle cx="32" cy="32" r="26" fill="none" stroke="${def.color}" stroke-width="6"
+            stroke-dasharray="${2*Math.PI*26}" stroke-dashoffset="${2*Math.PI*26*(1-s.pct/100)}"
+            stroke-linecap="round"/>
+        </svg>
+        <div class="tmc-ring-pct">${s.pct}%</div>
+      </div>
+      <div class="tmc-stats">
+        <div class="tmc-stat" style="background:var(--coral-bg)">
+          <div class="tmc-stat-n" style="color:var(--coral)">${s.overdue}</div>
+          <div class="tmc-stat-l" style="color:var(--coral)">Overdue</div>
+        </div>
+        <div class="tmc-stat" style="background:#fff7ed">
+          <div class="tmc-stat-n" style="color:var(--orange)">${s.thisWeek}</div>
+          <div class="tmc-stat-l" style="color:var(--orange)">This Week</div>
+        </div>
+        <div class="tmc-stat" style="background:var(--green-bg)">
+          <div class="tmc-stat-n" style="color:var(--green)">${s.done}</div>
+          <div class="tmc-stat-l" style="color:var(--green)">Done</div>
+        </div>
+      </div>`;
+    cards.appendChild(card);
+  });
+
+  // Detail bars
+  detail.innerHTML=`
+    <div style="padding:20px 22px;border-bottom:1px solid var(--border)">
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:4px;">Family Breakdown</div>
+      <div style="font-size:12px;color:var(--muted)">Completion rate and task status per person</div>
+    </div>
+    <div style="padding:20px 22px;">
+      <div class="tracker-rows" id="trackerDetailRows"></div>
+    </div>`;
+
+  const rowEl=document.getElementById('trackerDetailRows');
+  cardDefs.forEach(def=>{
+    const s=getTodoStats(def.key);
+    const row=document.createElement('div');row.className='tracker-row-card';
+    row.innerHTML=`
+      <div class="tr-name"><span style="font-size:16px">${def.icon}</span>${def.label}</div>
+      <div class="tr-bar-wrap"><div class="tr-bar" style="width:${s.pct}%;background:${def.color}"></div></div>
+      <div class="tr-pct" style="color:${def.color}">${s.pct}% complete</div>
+      <div class="tr-chips">
+        ${s.overdue>0?`<span class="tr-chip" style="background:var(--coral-bg);color:var(--coral)">${s.overdue} overdue</span>`:''}
+        ${s.thisWeek>0?`<span class="tr-chip" style="background:#fff7ed;color:var(--orange)">${s.thisWeek} this week</span>`:''}
+        ${s.upcoming>0?`<span class="tr-chip" style="background:var(--sky-bg);color:var(--sky)">${s.upcoming} upcoming</span>`:''}
+        ${s.done>0?`<span class="tr-chip" style="background:var(--green-bg);color:var(--green)">${s.done} done</span>`:''}
+        ${s.total===0?`<span class="tr-chip" style="background:var(--bg2);color:var(--muted)">No tasks</span>`:''}
+      </div>`;
+    rowEl.appendChild(row);
+  });
+}
+
+// ═══════════════════════════════ TODOS ═══════════════════════════════
+function getDueLabel(due,done){
+  if(!due) return '';
+  const today=todayStr();
+  const diff=Math.round((new Date(due)-new Date(today))/(1000*60*60*24));
+  if(done) return `<span class="todo-due due-ok">✓ Was due ${new Date(due+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span>`;
+  if(diff<0) return `<span class="todo-due due-overdue">⚠ Overdue by ${Math.abs(diff)} day${Math.abs(diff)===1?'':'s'}</span>`;
+  if(diff===0) return `<span class="todo-due due-today">📌 Due today</span>`;
+  if(diff<=3) return `<span class="todo-due due-soon">⏳ Due in ${diff} day${diff===1?'':'s'}</span>`;
+  return `<span class="todo-due due-ok">📅 Due ${new Date(due+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span>`;
+}
+
+function renderTodos(){
+  const grid=document.getElementById('todoGrid');grid.innerHTML='';
+  TODO_SECTIONS.forEach(sec=>{
+    const list=todos[sec.key]||[];
+    const pending=list.filter(t=>!t.done).length;
+    const today=todayStr();
+    const overdue=list.filter(t=>!t.done&&t.due&&t.due<today).length;
+    const card=document.createElement('div');card.className='todo-card';
+    card.innerHTML=`
+      <div class="todo-card-hd">
+        <div class="todo-card-title">
+          <span style="font-size:16px">${sec.icon}</span> ${sec.label}
+        </div>
+        <div class="todo-counts">
+          ${overdue>0?`<span class="tc-badge" style="background:var(--coral-bg);color:var(--coral)">${overdue} overdue</span>`:''}
+          <span class="tc-badge" style="background:var(--bg2);color:var(--muted)">${pending} left</span>
+        </div>
+      </div>
+      <div class="todo-body">
+        <div class="todo-add-form">
+          <div class="todo-add-row">
+            <input class="todo-inp" id="ti-${sec.key}" placeholder="Add task..." onkeydown="if(event.key==='Enter')addTodo('${sec.key}')">
+            <button class="todo-add-btn" onclick="addTodo('${sec.key}')">+</button>
+          </div>
+          <input class="todo-date-inp" type="date" id="td-${sec.key}" placeholder="Due date (optional)">
+        </div>
+        <div class="todo-list">
+          ${list.length===0
+            ?'<div class="todo-empty">Nothing here yet</div>'
+            :list.map(t=>`
+              <div class="todo-item">
+                <div class="todo-check${t.done?' done':(!t.due||t.due>=today?'':' overdue-chk')}" onclick="toggleTodo('${sec.key}',${t.id})"></div>
+                <div class="todo-content">
+                  <div class="todo-text${t.done?' done':''}">${t.text}</div>
+                  ${getDueLabel(t.due,t.done)}
+                </div>
+                <button class="todo-del" onclick="deleteTodo('${sec.key}',${t.id})">✕</button>
+              </div>`).join('')}
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function addTodo(key){
+  const inp=document.getElementById(`ti-${key}`);
+  const due=document.getElementById(`td-${key}`);
+  const text=inp.value.trim();if(!text)return;
+  if(!todos[key])todos[key]=[];
+  todos[key].push({id:Date.now(),text,done:false,due:due.value||null});
+  inp.value='';due.value='';
+  save('qfh3_todos',todos);renderTodos();
+  if(activePage==='tracker')renderTracker();
+}
+function toggleTodo(key,id){
+  const t=todos[key].find(x=>x.id===id);if(t)t.done=!t.done;
+  save('qfh3_todos',todos);renderTodos();
+  if(activePage==='tracker')renderTracker();
+}
+function deleteTodo(key,id){
+  todos[key]=todos[key].filter(x=>x.id!==id);
+  save('qfh3_todos',todos);renderTodos();
+  if(activePage==='tracker')renderTracker();
+}
+
+// ═══════════════════════════════ GROCERY ═══════════════════════════════
+function buildGroceryCatNav(){
+  const sel=document.getElementById('gCatSel');
+  GCATS.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+}
+function renderGrocery(){
+  const nav=document.getElementById('groceryCatNav');nav.innerHTML='';
+  const allBtn=document.createElement('button');allBtn.className=`gcat-btn${activeGCat==='All'?' active':''}`;
+  const allCount=groceries.filter(g=>!g.got).length;
+  allBtn.innerHTML=`All <span class="gcat-count">${allCount}</span>`;
+  allBtn.onclick=()=>{activeGCat='All';renderGrocery();};nav.appendChild(allBtn);
+  GCATS.forEach(c=>{
+    const total=groceries.filter(g=>g.cat===c).length;if(!total)return;
+    const count=groceries.filter(g=>g.cat===c&&!g.got).length;
+    const btn=document.createElement('button');btn.className=`gcat-btn${activeGCat===c?' active':''}`;
+    btn.innerHTML=`${c} <span class="gcat-count">${count}</span>`;
+    btn.onclick=()=>{activeGCat=c;renderGrocery();};nav.appendChild(btn);
+  });
+  const listEl=document.getElementById('groceryList');listEl.innerHTML='';
+  const show=activeGCat==='All'?GCATS:[activeGCat];
+  let hasAny=false;
+  show.forEach(c=>{
+    const items=groceries.filter(g=>g.cat===c);if(!items.length)return;hasAny=true;
+    const sec=document.createElement('div');sec.className='grocery-section';
+    sec.innerHTML=`
+      <div class="grocery-sec-hd">
+        <div class="grocery-sec-title">${c} <span style="font-weight:500;color:var(--muted);font-size:11px;text-transform:none;">(${items.filter(g=>!g.got).length} left)</span></div>
+        <button class="g-clear-btn" onclick="clearGot('${c}')">Clear checked</button>
+      </div>
+      <div class="grocery-items">
+        ${items.map(g=>`
+          <div class="g-item">
+            <div class="g-check${g.got?' got':''}" onclick="toggleGrocery(${g.id})"></div>
+            <span class="g-text${g.got?' got':''}">${g.text}</span>
+            <button class="g-del" onclick="deleteGrocery(${g.id})">✕</button>
+          </div>`).join('')}
+      </div>`;
+    listEl.appendChild(sec);
+  });
+  if(!hasAny)listEl.innerHTML='<div style="color:var(--dim);font-size:13px;font-style:italic;padding:20px 0;">Nothing here yet</div>';
+}
+function addGroceryItem(){
+  const text=document.getElementById('gItemInput').value.trim();if(!text)return;
+  const cat=document.getElementById('gCatSel').value||'Other';
+  groceries.push({id:Date.now(),text,cat,got:false});
+  document.getElementById('gItemInput').value='';
+  save('qfh3_groceries',groceries);renderGrocery();
+}
+function toggleGrocery(id){const g=groceries.find(x=>x.id===id);if(g)g.got=!g.got;save('qfh3_groceries',groceries);renderGrocery();}
+function deleteGrocery(id){groceries=groceries.filter(x=>x.id!==id);save('qfh3_groceries',groceries);renderGrocery();}
+function clearGot(cat){groceries=groceries.filter(g=>!(g.cat===cat&&g.got));save('qfh3_groceries',groceries);renderGrocery();}
+
+// ═══════════════════════════════ BENJAMIN ═══════════════════════════════
+function renderBenjamin(){
+  const stars=benjamin.stars;
+  document.getElementById('bStarCount').textContent=stars;
+  const row=document.getElementById('bStarRow');row.innerHTML='';
+  const show=Math.min(stars,24);
+  for(let i=0;i<show;i++){const s=document.createElement('span');s.className='star-icon';s.textContent='⭐';row.appendChild(s);}
+  if(stars>24){const m=document.createElement('span');m.style.cssText='font-size:12px;color:var(--muted);font-weight:600;margin-left:4px;';m.textContent=`+${stars-24} more`;row.appendChild(m);}
+
+  const goalEl=document.getElementById('questGoals');goalEl.innerHTML='';
+  if(!benjamin.goals.length){goalEl.innerHTML='<div style="color:var(--dim);font-size:13px;font-style:italic;padding:12px 0;">No goals yet — add one below!</div>';return;}
+  benjamin.goals.forEach(g=>{
+    const pct=Math.min(100,Math.round((stars/g.target)*100));
+    const complete=stars>=g.target;
+    const div=document.createElement('div');div.className=`quest-goal${complete?' completed':''}`;
+    div.innerHTML=`
+      <div class="qg-top">
+        <div class="qg-info"><div class="qg-name">${g.name}</div><div class="qg-reward">🎁 ${g.reward}</div></div>
+        <div style="text-align:right"><div class="qg-stars-needed">${g.target}⭐</div><div class="qg-stars-sub">needed</div></div>
+      </div>
+      <div class="qg-bar-bg"><div class="qg-bar-fill" style="width:${pct}%"></div></div>
+      <div class="qg-bar-label"><span>${stars} / ${g.target} stars</span><span>${pct}%</span></div>
+      ${complete?'<div class="qg-complete-badge">🏆 Goal Reached! Time to celebrate!</div>':''}
+      <div class="qg-actions"><button class="qg-del-btn" onclick="deleteGoal(${g.id})">Remove Goal</button></div>`;
+    goalEl.appendChild(div);
+  });
+  renderChores();
+}
+function renderChores(){
+  const el=document.getElementById('choreList');el.innerHTML='';
+  if(!benjamin.chores.length){el.innerHTML='<div style="color:var(--dim);font-size:12px;font-style:italic;padding:14px;text-align:center;">No chores added yet</div>';return;}
+  benjamin.chores.forEach(c=>{
+    const div=document.createElement('div');div.className=`chore-item${c.doneToday?' done-today':''}`;
+    div.innerHTML=`
+      <div class="chore-name">${c.name}</div>
+      <div class="chore-pts-badge">+${c.stars}⭐</div>
+      ${c.doneToday?'<span class="chore-done-label">✓ Done!</span>':`<button class="chore-done-btn" onclick="completeChore(${c.id})">Done! ⭐</button>`}
+      <button class="chore-del-btn" onclick="deleteChore(${c.id})">✕</button>`;
+    el.appendChild(div);
+  });
+}
+function completeChore(id){
+  const c=benjamin.chores.find(x=>x.id===id);if(!c||c.doneToday)return;
+  c.doneToday=true;benjamin.stars+=c.stars;save('qfh3_benjamin',benjamin);
+  const just=benjamin.goals.filter(g=>!g.completed&&benjamin.stars>=g.target);
+  if(just.length){just.forEach(g=>g.completed=true);save('qfh3_benjamin',benjamin);showCelebration(just[0]);}
+  renderBenjamin();
+}
+function addChore(){
+  const name=document.getElementById('choreName').value.trim();if(!name)return;
+  const stars=parseInt(document.getElementById('choreStars').value)||2;
+  benjamin.chores.push({id:Date.now(),name,stars,doneToday:false});
+  document.getElementById('choreName').value='';document.getElementById('choreStars').value='2';
+  save('qfh3_benjamin',benjamin);renderChores();
+}
+function deleteChore(id){benjamin.chores=benjamin.chores.filter(c=>c.id!==id);save('qfh3_benjamin',benjamin);renderChores();}
+function addGoal(){
+  const name=document.getElementById('goalName').value.trim();if(!name)return;
+  const reward=document.getElementById('goalReward').value.trim();
+  const target=parseInt(document.getElementById('goalStars').value)||20;
+  benjamin.goals.push({id:Date.now(),name,reward:reward||'Special reward!',target,completed:false});
+  document.getElementById('goalName').value='';document.getElementById('goalReward').value='';document.getElementById('goalStars').value='20';
+  save('qfh3_benjamin',benjamin);renderBenjamin();
+}
+function deleteGoal(id){benjamin.goals=benjamin.goals.filter(g=>g.id!==id);save('qfh3_benjamin',benjamin);renderBenjamin();}
+
+// ═══════════════════════════════ CELEBRATION ═══════════════════════════════
+function showCelebration(goal){
+  document.getElementById('celTitle').textContent=`🏆 ${goal.name}`;
+  document.getElementById('celSub').textContent=`Benjamin earned it! ${goal.reward}`;
+  document.getElementById('celebration').classList.add('show');
+  spawnConfetti();
+}
+function closeCelebration(){document.getElementById('celebration').classList.remove('show');}
+function spawnConfetti(){
+  const cols=['#CE9011','#f5b332','#22c55e','#ec4899','#0ea5e9','#f05a5a','#7c5cfc','#f97316'];
+  for(let i=0;i<70;i++){
+    const p=document.createElement('div');p.className='confetti-piece';
+    p.style.left=Math.random()*100+'vw';p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.borderRadius=Math.random()>.5?'50%':'2px';
+    p.style.animationDelay=Math.random()*1.2+'s';p.style.animationDuration=(1.5+Math.random())+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),3500);
+  }
+}
+
+// ═══════════════════════════════ EVENT MODAL ═══════════════════════════════
+function openModal(){
+  document.getElementById('modalOverlay').classList.add('open');
+  if(activeMember!=='all'){const cb=document.querySelector(`#mchk-${activeMember} input`);if(cb){cb.checked=true;cb.closest('.mchk').classList.add('checked');}}
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.getElementById('evTitle').value='';document.getElementById('evDate').value=todayStr();
+  document.getElementById('evNotes').value='';document.getElementById('evCat').value='health';
+  document.querySelectorAll('.mchk input').forEach(cb=>{cb.checked=false;cb.closest('.mchk').classList.remove('checked');});
+}
+function saveEvent(){
+  const title=document.getElementById('evTitle').value.trim();if(!title){document.getElementById('evTitle').focus();return;}
+  const date=document.getElementById('evDate').value;if(!date){document.getElementById('evDate').focus();return;}
+  const members=[...document.querySelectorAll('.mchk input:checked')].map(cb=>cb.value);
+  if(!members.length){alert('Select at least one family member.');return;}
+  events.push({id:Date.now(),title,date,category:document.getElementById('evCat').value,notes:document.getElementById('evNotes').value.trim(),members});
+  save('qfh3_events',events);closeModal();renderAll();
+}
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+</body>
+</html>
